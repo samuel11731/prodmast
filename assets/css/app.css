@@ -1,0 +1,318 @@
+/* === Google Fonts: Plus Jakarta Sans === */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* === Tailwind v4 === */
+@import "../../assets/node_modules/aos/dist/aos.css";
+
+@import "tailwindcss" source(none);
+@source "../css";
+@import "./auth.css";
+@source "../js";
+@source "../../lib/**/*.ex";
+@source "../../lib/**/*.heex";
+@source "../../lib/**/*.eex";
+@source "../../lib/**/*.sface";
+@source "../../lib/**/*.leex";
+
+
+
+
+/* === Heroicons plugin === */
+@plugin "../vendor/heroicons";
+
+/* === Brand Color Tokens for Tailwind utility classes === */
+@theme {
+  --color-brand-green: #0c363c;
+  --color-brand-green-light: #2d8653;
+  --color-brand-accent: #4caf78;
+  --color-brand-dark: #0f1f16;
+  --color-brand-dark-card: #1a2e20;
+  --color-brand-light: #f5f9f6;
+  --color-brand-muted: #6b7280;
+  --color-brand-border: #e0ebe4;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* === CSS Variables (for use in plain CSS rules below) === */
+:root {
+  --green: #0c363c;
+
+  --dark: #0f1f16;
+  --dark-card: #1a2e20;
+  --light: #f5f9f6;
+  --muted: #6b7280;
+  --border: #e0ebe4;
+  --white: #ffffff;
+}
+
+/* === Base Reset (inside @layer base so Tailwind utilities can override) === */
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1a1a1a;
+    background-color: #ffffff;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* === LiveView wrappers === */
+/* === Component Classes (100% Tailwind @apply) === */
+
+@layer components {
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-block font-bold text-sm text-white no-underline cursor-pointer rounded-full border-2 transition-colors duration-200 bg-[#0c363c] border-[#0c363c] px-[22px] py-[10px];
+  }
+
+  .btn-primary:hover {
+    @apply bg-[#0c363c]/80 border-[#0c363c]/80;
+  }
+
+  .btn-outline {
+    @apply inline-block font-bold text-sm no-underline cursor-pointer rounded-full border-2 transition-all duration-200 bg-[#ffffff] text-[#3b4e51] border-[#e8eaec] px-[22px] py-[10px];
+  }
+
+  .btn-outline:hover {
+    @apply bg-[#0c363c]/80 text-white;
+  }
+
+  .btn-white {
+    @apply inline-block bg-[#e4ffce] text-brand-green rounded-full border-none px-6 py-2 mb-4 lg:mb-10 self-start;
+  }
+
+  .btn-white:hover {
+    @apply bg-[#b7e492] cursor-pointer transition-colors duration-200;
+  }
+
+  .btn-hover {
+    @apply transition-all duration-300 hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-[#143e44] rounded-2xl h-full p-6;
+  }
+
+  .card-dark {
+    @apply rounded-2xl p-6 bg-[#1a2e20];
+  }
+
+  /* Section helpers */
+  .section-title {
+    @apply font-extrabold leading-tight text-[40px] tracking-[-0.02em] mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-base leading-relaxed text-[#6b7280] max-w-xl;
+  }
+
+  .section-dark {
+    @apply bg-[#0f1f16] text-white;
+  }
+
+  .section-green {
+    @apply bg-[#0c363c] text-white;
+
+  }
+
+  .btn-back {
+    @apply bg-slate-500 rounded-full text-white hover:text-[#0c363c] transition-colors p-2 z-20;
+  }
+
+  .btn-back:hover {
+    @apply bg-[#0c363c]/80 text-white;
+  }
+
+  .btn-back:text:hover {
+    @apply absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-gray-800 text-white text-xs font-semibold rounded py-1.5 px-3 pointer-events-none shadow-md;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply text-sm font-medium text-[#4b5563] no-underline transition-colors duration-200;
+  }
+
+  .nav-link:hover {
+    @apply text-[#0c363c];
+  }
+
+}
+
+/* === Orbit Animations === */
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow 40s linear infinite reverse;
+}
+
+.animate-counter-spin {
+  animation: counter-spin 40s linear infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes counter-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ══ DARK MODE ═══════════════════════════════════════════════════ */
+
+[data-theme="dark"] {
+  background-color: #0f1923;
+}
+
+/* ── Backgrounds ── */
+[data-theme="dark"] aside {
+  background-color: #111d2b !important;
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: #172130 !important;
+}
+
+[data-theme="dark"] .bg-gray-50 {
+  background-color: #1c2a3a !important;
+}
+
+/* ── Borders ── */
+[data-theme="dark"] aside,
+[data-theme="dark"] aside>div {
+  border-color: #c2c8cf !important;
+}
+
+[data-theme="dark"] .border-gray-100,
+[data-theme="dark"] .border-gray-200,
+[data-theme="dark"] .divide-gray-100>* {
+  border-color: #1f3044 !important;
+}
+
+/* ── ALL text inside the sidebar ── */
+[data-theme="dark"] aside span,
+[data-theme="dark"] aside p,
+[data-theme="dark"] aside a {
+  color: #fffffe !important;
+}
+
+/* keep the teal active link colour */
+[data-theme="dark"] aside a.text-\[#477f89\] {
+  color: #477f89 !important;
+}
+
+[data-theme="dark"] aside a:hover,
+[data-theme="dark"] aside div:hover {
+  background-color: #1c2a3a !important;
+}
+
+/* ── ALL text inside the main content area ── */
+[data-theme="dark"] main h1,
+[data-theme="dark"] main h2,
+[data-theme="dark"] main h3,
+[data-theme="dark"] main p,
+[data-theme="dark"] main span,
+[data-theme="dark"] main label,
+[data-theme="dark"] main a,
+[data-theme="dark"] main button,
+[data-theme="dark"] main td,
+[data-theme="dark"] main th {
+  color: #ffffff !important;
+}
+
+/* muted / secondary text (explicitly lighter) */
+[data-theme="dark"] main .text-gray-400,
+[data-theme="dark"] main .text-gray-500 {
+  color: #64748b !important;
+}
+
+/* keep green / red / teal accent colours */
+[data-theme="dark"] main .text-green-400,
+[data-theme="dark"] main .text-green-500,
+[data-theme="dark"] main .text-\[#22c55e\],
+[data-theme="dark"] main .text-\[#01d37e\] {
+  color: #22c55e !important;
+}
+
+[data-theme="dark"] main .text-red-400,
+[data-theme="dark"] main .text-\[#ef4444\] {
+  color: #f87171 !important;
+}
+
+[data-theme="dark"] main .text-\[#477f89\] {
+  color: #5ba3b0 !important;
+}
+
+/* ── Table rows ── */
+[data-theme="dark"] thead tr {
+  background-color: #172130;
+}
+
+[data-theme="dark"] thead th {
+  color: #4a5568 !important;
+  border-color: #1f3044 !important;
+}
+
+[data-theme="dark"] tbody td {
+  border-color: #1f3044 !important;
+}
+
+[data-theme="dark"] tbody tr:hover td {
+  background-color: #1c2a3a;
+}
+
+/* ── Search / inputs ── */
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="search"] {
+  background-color: #172130;
+  color: #c9d1d9;
+  border-color: #1f3044;
+}
+
+[data-theme="dark"] input::placeholder {
+  color: #4a5568;
+}
+
+/* ── Sidebar active nav card ── */
+[data-theme="dark"] nav a.shadow-sm {
+  background-color: #1c2a3a !important;
+  box-shadow: none;
+}
+
+/* ── Scrollbars ── */
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #111d2b;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #1f3044;
+  border-radius: 4px;
+}

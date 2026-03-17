@@ -1,0 +1,688 @@
+<div class="min-h-screen bg-white flex flex-col">
+  <header class="bg-[#f2f4f6] border-b border-gray-100 px-4 md:px-8 py-3.5 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-2">
+      <img src="/images/podmastlogo.png" alt="Logo" class="w-6 h-4 md:w-7 md:h-5" />
+      <span class="text-[#0c363c] font-bold text-sm md:text-base">Prodmast</span>
+    </div>
+
+    <%!-- Progress stepper (desktop) --%>
+    <div class="hidden md:block w-full max-w-[500px]">
+      <div class="flex items-start justify-between relative pt-1.5">
+        <%!-- connecting line behind everything --%>
+        <div class="absolute top-[15px] left-[20px] right-[20px] h-[2px] bg-[#e2e6ea] z-0"></div>
+
+        <%!-- filled progress line — grows with step --%>
+        <div
+          class="absolute top-[15px] left-[20px] h-[2px] bg-[#22c55e] z-10 transition-all duration-400 ease-in-out"
+          style={"width: #{(@step - 1) * 33}%;"}
+        >
+        </div>
+
+        <%!-- Step 1: Amount --%>
+        <div class="flex flex-col items-center gap-2 relative z-20">
+          <div class={[
+            "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300",
+            if(@step >= 1,
+              do: "border-[#22c55e] bg-white shadow-[0_0_0_3px_#dcfce7]",
+              else: "border-[#e2e6ea] bg-white"
+            )
+          ]}>
+            <%= if @step > 1 do %>
+              <svg viewBox="0 0 10 10" class="w-2.5 h-2.5">
+                <path
+                  d="M1.5 5l2.5 2.5 4.5-4.5"
+                  stroke="#22c55e"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            <% else %>
+              <div class="w-2 h-2 rounded-full bg-[#22c55e]"></div>
+            <% end %>
+          </div>
+          <span class={[
+            "text-xs font-semibold transition-colors duration-300 whitespace-nowrap",
+            if(@step == 1, do: "text-[#1a1a2e]", else: "text-[#adb5bd]")
+          ]}>
+            Amount
+          </span>
+        </div>
+
+        <%!-- Step 2: Recipient --%>
+        <div class="flex flex-col items-center gap-2 relative z-20">
+          <div class={[
+            "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300",
+            if(@step >= 2,
+              do: "border-[#22c55e] bg-white shadow-[0_0_0_3px_#dcfce7]",
+              else: "border-[#e2e6ea] bg-white"
+            )
+          ]}>
+            <%= if @step > 2 do %>
+              <svg viewBox="0 0 10 10" class="w-2.5 h-2.5">
+                <path
+                  d="M1.5 5l2.5 2.5 4.5-4.5"
+                  stroke="#22c55e"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            <% else %>
+              <div class={[
+                "w-2 h-2 rounded-full",
+                if(@step >= 2, do: "bg-[#22c55e]", else: "hidden")
+              ]}>
+              </div>
+            <% end %>
+          </div>
+          <span class={[
+            "text-xs font-medium transition-colors duration-300 whitespace-nowrap",
+            if(@step == 2, do: "text-[#1a1a2e] font-semibold", else: "text-[#adb5bd]")
+          ]}>
+            Recipient
+          </span>
+        </div>
+
+        <%!-- Step 3: Review --%>
+        <div class="flex flex-col items-center gap-2 relative z-20">
+          <div class={[
+            "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300",
+            if(@step >= 3,
+              do: "border-[#22c55e] bg-white shadow-[0_0_0_3px_#dcfce7]",
+              else: "border-[#e2e6ea] bg-white"
+            )
+          ]}>
+            <%= if @step > 3 do %>
+              <svg viewBox="0 0 10 10" class="w-2.5 h-2.5">
+                <path
+                  d="M1.5 5l2.5 2.5 4.5-4.5"
+                  stroke="#22c55e"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            <% else %>
+              <div class={[
+                "w-2 h-2 rounded-full",
+                if(@step >= 3, do: "bg-[#22c55e]", else: "hidden")
+              ]}>
+              </div>
+            <% end %>
+          </div>
+          <span class={[
+            "text-xs font-medium transition-colors duration-300 whitespace-nowrap",
+            if(@step == 3, do: "text-[#1a1a2e] font-semibold", else: "text-[#adb5bd]")
+          ]}>
+            Review
+          </span>
+        </div>
+
+        <%!-- Step 4: Pay --%>
+        <div class="flex flex-col items-center gap-2 relative z-20">
+          <div class={[
+            "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300",
+            if(@step >= 4,
+              do: "border-[#22c55e] bg-white shadow-[0_0_0_3px_#dcfce7]",
+              else: "border-[#e2e6ea] bg-white"
+            )
+          ]}>
+            <div class={[
+              "w-2 h-2 rounded-full",
+              if(@step >= 4, do: "bg-[#22c55e]", else: "hidden")
+            ]}>
+            </div>
+          </div>
+          <span class={[
+            "text-xs font-medium transition-colors duration-300 whitespace-nowrap",
+            if(@step == 4, do: "text-[#1a1a2e] font-semibold", else: "text-[#adb5bd]")
+          ]}>
+            Pay
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <.link
+      navigate={~p"/dashboard"}
+      class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded-lg text-gray-500 hover:text-gray-800 hover:bg-gray-50 transition-colors"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        class="size-4"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </.link>
+  </header>
+
+  <%!-- ── STEP CONTENT ────────────────────────────────────── --%>
+  <div class="mt-20 flex flex-col items-center px-4 w-full">
+    <div class="w-full max-w-2xl">
+      <%!-- ────────── STEP 1: Amount ────────── --%>
+      <%= if @step == 1 do %>
+        <form phx-change="update_amounts">
+          <h1 class="text-sm text-gray-800 font-medium mb-2.5">You send exactly</h1>
+
+          <div class="flex items-center justify-between border border-gray-200 rounded-xl px-5 py-3.5 bg-white mb-6 focus-within:border-[#1d6b76] focus-within:ring-1 focus-within:ring-[#1d6b76] transition-all">
+            <div class="flex items-center gap-2 flex-1">
+              <span class="text-[#090c0e] text-2xl font-medium">
+                {case @send_currency do
+                  "EUR" -> "€"
+                  "USD" -> "$"
+                  "GBP" -> "£"
+                  "KES" -> "KSh"
+                  "UGX" -> "USh"
+                  _ -> ""
+                end}
+              </span>
+              <input
+                type="text"
+                inputmode="decimal"
+                name="amount"
+                value={@amount}
+                class="text-[#090c0e] text-2xl font-medium bg-transparent outline-none w-full border-none p-0 focus:ring-0 placeholder:text-gray-300"
+                placeholder="0.00"
+              />
+            </div>
+            <div class="flex items-center gap-2 pl-4">
+              <%= case @send_currency do %>
+                <% "EUR" -> %>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 512 512"
+                    class="w-6 h-6 rounded-full shrink-0"
+                  >
+                    <rect width="512" height="512" fill="#003399" />
+                    <g fill="#ffcc00">
+                      <path d="M256 94l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19zM256 418l-6-18h-19l15-11-6-18 16 11 16-11-6 18 15 11h-19zv-324zm162 162l-18-6v-19l-11 15-18-6 11 16-11 16 18-6 11 15v-19h18zM94 256l18 6v19l11-15 18 6-11-16 11-16-18 6-11-15v19h-18zm38-124l12 15h19l-17 4 2 19-14-13-18 7 11-15-8-17h18zm248 248l-12-15h-19l17-4-2-19 14 13 18-7-11 15 8 17h-18zM132 38l-12 15h-19l17 4-2 19-14-13-18 7 11-15-8-17zm248-248l12-15h19l-17-4 2-19-14-13-18-7 11-15-8-17z" />
+                    </g>
+                  </svg>
+                <% "USD" -> %>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 512 512"
+                    class="w-6 h-6 rounded-full border border-gray-200 shrink-0"
+                  >
+                    <rect width="512" height="512" fill="#fff" /><rect
+                      y="46"
+                      width="512"
+                      height="46"
+                      fill="#bf0a30"
+                    /><rect y="140" width="512" height="46" fill="#bf0a30" /><rect
+                      y="233"
+                      width="512"
+                      height="46"
+                      fill="#bf0a30"
+                    /><rect y="326" width="512" height="46" fill="#bf0a30" /><rect
+                      y="419"
+                      width="512"
+                      height="46"
+                      fill="#bf0a30"
+                    /><rect width="273" height="279" fill="#002868" />
+                  </svg>
+                <% "GBP" -> %>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 512 512"
+                    class="w-6 h-6 rounded-full shrink-0"
+                  >
+                    <path fill="#012169" d="M0 0h512v512H0z" /><path
+                      fill="#C8102E"
+                      d="M0 0l512 512M512 0L0 512"
+                      stroke="#FFF"
+                      stroke-width="60"
+                    /><path
+                      fill="#C8102E"
+                      d="M0 0l512 512M512 0L0 512"
+                      stroke="#C8102E"
+                      stroke-width="40"
+                    /><path fill="#FFF" d="M216 0h80v512h-80zM0 216h512v80H0z" /><path
+                      fill="#C8102E"
+                      d="M236 0h40v512h-40zM0 236h512v40H0z"
+                    />
+                  </svg>
+                <% "KES" -> %>
+                  <div class="w-6 h-6 rounded-full overflow-hidden shrink-0 border border-gray-200 flex flex-col">
+                    <div class="h-1/3 bg-black w-full"></div>
+                    <div class="h-1/3 bg-[#BB0000] w-full border-y-2 border-white"></div>
+                    <div class="h-1/3 bg-[#006600] w-full"></div>
+                  </div>
+                <% "UGX" -> %>
+                  <div class="w-6 h-6 rounded-full overflow-hidden shrink-0 border border-gray-200 flex flex-col">
+                    <div class="h-1/6 bg-black w-full"></div>
+                    <div class="h-1/6 bg-[#FFCE00] w-full"></div>
+                    <div class="h-1/6 bg-[#D90000] w-full"></div>
+                    <div class="h-1/6 bg-black w-full"></div>
+                    <div class="h-1/6 bg-[#FFCE00] w-full"></div>
+                    <div class="h-1/6 bg-[#D90000] w-full"></div>
+                  </div>
+                <% _ -> %>
+                  <div class="w-6 h-6 rounded-full bg-blue-700 text-white flex items-center justify-center text-[10px] font-bold shrink-0">
+                    {String.first(@send_currency)}
+                  </div>
+              <% end %>
+              <div class="relative flex items-center">
+                <select
+                  name="send_currency"
+                  class="text-[#090c0e] text-lg font-medium bg-transparent outline-none appearance-none cursor-pointer z-10 pr-6 w-full"
+                >
+                  <%= for c <- currencies() do %>
+                    <option value={c} selected={c == @send_currency}>{c}</option>
+                  <% end %>
+                </select>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-4 absolute right-1 pointer-events-none text-gray-400"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m19.5 8.25-7.5 7.5-7.5-7.5"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <%!-- Fee breakdown --%>
+          <div class="rounded-xl border border-gray-200 bg-white px-5 py-4 mb-8 text-sm">
+            <div class="flex justify-between items-center mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-1 h-1 rounded-full bg-[#01d37e] inline-block"></span>
+                <span class="text-gray-700 underline decoration-gray-400 cursor-help">
+                  Wire transfer fee
+                </span>
+              </div>
+              <span class="font-bold text-gray-700">{fmt(@wire_fee_disp)} USD</span>
+            </div>
+            <div class="flex justify-between items-center mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-1 h-1 rounded-full bg-[#01d37e] inline-block"></span>
+                <span class="text-gray-400">Total fees</span>
+              </div>
+              <span class="font-bold text-gray-700">{fmt(@total_fees_disp)} USD</span>
+            </div>
+            <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+              <div class="flex items-center gap-2 text-[#01d37e]">
+                <span class="w-2.5 inline-block text-center font-bold">−</span>
+                <span class="text-gray-400">Total fees</span>
+              </div>
+              <span class="font-bold text-gray-700">{fmt(@total_fees_disp)} USD (0.32%)</span>
+            </div>
+            <div class="flex justify-between items-center pt-4 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 inline-block text-center font-bold text-[#01d37e]">=</span>
+                <span class="text-gray-500 font-medium">Total amount we'll convert</span>
+              </div>
+              <span class="font-bold text-gray-700">{fmt(@net_disp)} USD</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-2 text-[#0c363c]">
+                <span class="w-2.5 inline-block text-center font-bold">×</span>
+                <span class="underline decoration-dotted cursor-help">
+                  Exchange rate (not guaranteed)
+                </span>
+              </div>
+              <span class="font-bold text-gray-700">
+                {Float.to_string(Float.round(@exchange_rate, 6))}
+              </span>
+            </div>
+          </div>
+
+          <%!-- Recipient gets --%>
+          <h1 class="text-sm text-gray-800 font-medium mb-2.5">Recipient gets</h1>
+          <div class="flex items-center justify-between border border-gray-200 rounded-xl px-5 py-3.5 bg-white mb-6">
+            <div class="flex items-center gap-2 flex-1">
+              <span class="text-[#090c0e] text-2xl font-medium">
+                {case @receive_currency do
+                  "USD" -> "$"
+                  "EUR" -> "€"
+                  "GBP" -> "£"
+                  "KES" -> "KSh"
+                  "UGX" -> "USh"
+                  _ -> ""
+                end}
+              </span>
+              <span class="text-[#090c0e] text-2xl font-medium">{fmt(@recipient_gets)}</span>
+            </div>
+            <div class="flex items-center gap-2 pl-4">
+              <%= case @receive_currency do %>
+                <% "EUR" -> %>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 512 512"
+                    class="w-6 h-6 rounded-full shrink-0"
+                  >
+                    <rect width="512" height="512" fill="#003399" />
+                    <g fill="#ffcc00">
+                      <path d="M256 94l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19zM256 418l-6-18h-19l15-11-6-18 16 11 16-11-6 18 15 11h-19zv-324zm162 162l-18-6v-19l-11 15-18-6 11 16-11 16 18-6 11 15v-19h18zM94 256l18 6v19l11-15 18 6-11-16 11-16-18 6-11-15v19h-18zm38-124l12 15h19l-17 4 2 19-14-13-18 7 11-15-8-17h18zm248 248l-12-15h-19l17-4-2-19 14 13 18-7-11 15 8 17h-18zM132 38l-12 15h-19l17 4-2 19-14-13-18 7 11-15-8-17zm248-248l12-15h19l-17-4 2-19-14-13-18-7 11-15-8-17z" />
+                    </g>
+                  </svg>
+                <% "USD" -> %>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 512 512"
+                    class="w-6 h-6 rounded-full border border-gray-200 shrink-0"
+                  >
+                    <rect width="512" height="512" fill="#fff" /><rect
+                      y="46"
+                      width="512"
+                      height="46"
+                      fill="#bf0a30"
+                    /><rect y="140" width="512" height="46" fill="#bf0a30" /><rect
+                      y="233"
+                      width="512"
+                      height="46"
+                      fill="#bf0a30"
+                    /><rect y="326" width="512" height="46" fill="#bf0a30" /><rect
+                      y="419"
+                      width="512"
+                      height="46"
+                      fill="#bf0a30"
+                    /><rect width="273" height="279" fill="#002868" />
+                  </svg>
+                <% "GBP" -> %>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 512 512"
+                    class="w-6 h-6 rounded-full shrink-0"
+                  >
+                    <path fill="#012169" d="M0 0h512v512H0z" /><path
+                      fill="#C8102E"
+                      d="M0 0l512 512M512 0L0 512"
+                      stroke="#FFF"
+                      stroke-width="60"
+                    /><path
+                      fill="#C8102E"
+                      d="M0 0l512 512M512 0L0 512"
+                      stroke="#C8102E"
+                      stroke-width="40"
+                    /><path fill="#FFF" d="M216 0h80v512h-80zM0 216h512v80H0z" /><path
+                      fill="#C8102E"
+                      d="M236 0h40v512h-40zM0 236h512v40H0z"
+                    />
+                  </svg>
+                <% "KES" -> %>
+                  <div class="w-6 h-6 rounded-full overflow-hidden shrink-0 border border-gray-200 flex flex-col">
+                    <div class="h-1/3 bg-black w-full"></div>
+                    <div class="h-1/3 bg-[#BB0000] w-full border-y-2 border-white"></div>
+                    <div class="h-1/3 bg-[#006600] w-full"></div>
+                  </div>
+                <% "UGX" -> %>
+                  <div class="w-6 h-6 rounded-full overflow-hidden shrink-0 border border-gray-200 flex flex-col">
+                    <div class="h-1/6 bg-black w-full"></div>
+                    <div class="h-1/6 bg-[#FFCE00] w-full"></div>
+                    <div class="h-1/6 bg-[#D90000] w-full"></div>
+                    <div class="h-1/6 bg-black w-full"></div>
+                    <div class="h-1/6 bg-[#FFCE00] w-full"></div>
+                    <div class="h-1/6 bg-[#D90000] w-full"></div>
+                  </div>
+                <% _ -> %>
+                  <div class="w-6 h-6 rounded-full bg-blue-700 text-white flex items-center justify-center text-[10px] font-bold shrink-0">
+                    {String.first(@receive_currency)}
+                  </div>
+              <% end %>
+              <div class="relative flex items-center">
+                <select
+                  name="receive_currency"
+                  class="text-[#090c0e] text-lg font-medium bg-transparent outline-none appearance-none cursor-pointer z-10 pr-6 w-full"
+                >
+                  <%= for c <- currencies() do %>
+                    <option value={c} selected={c == @receive_currency}>{c}</option>
+                  <% end %>
+                </select>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-4 absolute right-0 pointer-events-none text-[#090c0e]"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m19.5 8.25-7.5 7.5-7.5-7.5"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <p class="text-sm text-gray-500 mb-6">
+          Should arrive <span class="font-medium text-gray-800">by Wednesday</span>
+        </p>
+
+        <div class="flex items-center gap-4 mb-6">
+          <button class="w-12 h-12 rounded-xl border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 shrink-0 cursor-pointer">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="size-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6.75 3v2.245H3V15h3.75v2.25L15 10.136V3.864l-8.25 4.882ZM21 8.625v6.75M18 10.125v3.75"
+              />
+            </svg>
+          </button>
+          <button
+            phx-click="next_step"
+            class="flex-1 bg-[#1d6b76] hover:bg-[#165058] text-white font-medium py-3 rounded-xl text-sm transition-colors cursor-pointer"
+          >
+            Continue
+          </button>
+        </div>
+
+        <p class="text-[13px] text-gray-500 leading-relaxed pb-12">
+          We can only send {@receive_currency} directly to your recipient's bank account. We can't send For Further Credit (FFC) payments.
+        </p>
+      <% end %>
+
+      <%!-- ────────── STEP 2: Recipient ────────── --%>
+      <%= if @step == 2 do %>
+        <form phx-change="update_recipient">
+          <h1 class="text-sm text-gray-800 font-medium mb-2.5">Recipient details</h1>
+
+          <div class="space-y-4 mb-8">
+            <div class="flex flex-col border border-gray-200 rounded-xl px-5 py-3.5 bg-white focus-within:border-[#1d6b76] focus-within:ring-1 focus-within:ring-[#1d6b76] transition-all">
+              <label class="text-xs text-gray-400 mb-1">Full name</label>
+              <input
+                type="text"
+                name="recipient_name"
+                value={@recipient_name}
+                class="text-[#090c0e] text-lg font-medium bg-transparent outline-none border-none p-0 focus:ring-0 placeholder:text-gray-300"
+                placeholder="e.g. Jane Doe"
+              />
+            </div>
+
+            <div class="flex flex-col border border-gray-200 rounded-xl px-5 py-3.5 bg-white focus-within:border-[#1d6b76] focus-within:ring-1 focus-within:ring-[#1d6b76] transition-all">
+              <label class="text-xs text-gray-400 mb-1">Bank name</label>
+              <input
+                type="text"
+                name="recipient_bank"
+                value={@recipient_bank}
+                class="text-[#090c0e] text-lg font-medium bg-transparent outline-none border-none p-0 focus:ring-0 placeholder:text-gray-300"
+                placeholder="e.g. Equity Bank"
+              />
+            </div>
+
+            <div class="flex flex-col border border-gray-200 rounded-xl px-5 py-3.5 bg-white focus-within:border-[#1d6b76] focus-within:ring-1 focus-within:ring-[#1d6b76] transition-all">
+              <label class="text-xs text-gray-400 mb-1">Account number / IBAN</label>
+              <input
+                type="text"
+                name="recipient_account"
+                value={@recipient_account}
+                class="text-[#090c0e] text-lg font-medium bg-transparent outline-none border-none p-0 focus:ring-0 placeholder:text-gray-300"
+                placeholder="e.g. 0123456789"
+              />
+            </div>
+          </div>
+        </form>
+
+        <div class="flex items-center gap-4 mb-6">
+          <button
+            phx-click="prev_step"
+            class="w-12 h-12 rounded-xl border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 shrink-0 cursor-pointer"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              class="size-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
+              />
+            </svg>
+          </button>
+          <button
+            phx-click="next_step"
+            class="flex-1 bg-[#1d6b76] hover:bg-[#165058] text-white font-medium py-3 rounded-xl text-sm transition-colors cursor-pointer"
+          >
+            Continue
+          </button>
+        </div>
+      <% end %>
+
+      <%!-- ────────── STEP 3: Review ────────── --%>
+      <%= if @step == 3 do %>
+        <h1 class="text-sm text-gray-800 font-medium mb-4">Review your transfer</h1>
+
+        <div class="rounded-xl border border-gray-200 bg-white mb-6 overflow-hidden text-sm">
+          <div class="px-5 py-4 border-b border-gray-100 flex justify-between items-center">
+            <span class="text-gray-400">You send</span>
+            <span class="font-bold text-gray-800">
+              {symbol(@send_currency)}{@amount} {@send_currency}
+            </span>
+          </div>
+          <div class="px-5 py-4 border-b border-gray-100 flex justify-between items-center">
+            <span class="text-gray-400">Total fees</span>
+            <span class="font-bold text-gray-800">{fmt(@total_fees_disp)} {@send_currency}</span>
+          </div>
+          <div class="px-5 py-4 border-b border-gray-100 flex justify-between items-center">
+            <span class="text-gray-400">Exchange rate</span>
+            <span class="font-bold text-gray-800">
+              1 {@send_currency} = {Float.to_string(Float.round(@exchange_rate, 4))} {@receive_currency}
+            </span>
+          </div>
+          <div class="px-5 py-4 border-b border-gray-100 flex justify-between items-center">
+            <span class="text-gray-400">Recipient gets</span>
+            <span class="font-bold text-[#1d6b76] text-base">
+              {symbol(@receive_currency)}{fmt(@recipient_gets)} {@receive_currency}
+            </span>
+          </div>
+          <div class="px-5 py-4 border-b border-gray-100 flex justify-between items-center">
+            <span class="text-gray-400">Recipient name</span>
+            <span class="font-medium text-gray-800">
+              {if @recipient_name == "", do: "—", else: @recipient_name}
+            </span>
+          </div>
+          <div class="px-5 py-4 border-b border-gray-100 flex justify-between items-center">
+            <span class="text-gray-400">Bank</span>
+            <span class="font-medium text-gray-800">
+              {if @recipient_bank == "", do: "—", else: @recipient_bank}
+            </span>
+          </div>
+          <div class="px-5 py-4 flex justify-between items-center">
+            <span class="text-gray-400">Account</span>
+            <span class="font-medium text-gray-800">
+              {if @recipient_account == "", do: "—", else: @recipient_account}
+            </span>
+          </div>
+        </div>
+
+        <p class="text-sm text-gray-500 mb-6">
+          Should arrive <span class="font-medium text-gray-800">by Wednesday</span>
+        </p>
+
+        <div class="flex items-center gap-4 mb-6">
+          <button
+            phx-click="prev_step"
+            class="w-12 h-12 rounded-xl border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 shrink-0 cursor-pointer"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              class="size-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
+              />
+            </svg>
+          </button>
+          <button
+            phx-click="next_step"
+            class="flex-1 bg-[#1d6b76] hover:bg-[#165058] text-white font-medium py-3 rounded-xl text-sm transition-colors cursor-pointer"
+          >
+            Confirm &amp; Pay
+          </button>
+        </div>
+      <% end %>
+
+      <%!-- ────────── STEP 4: Success ────────── --%>
+      <%= if @step == 4 do %>
+        <div class="flex flex-col items-center justify-center py-16 text-center">
+          <div class="w-20 h-20 rounded-full bg-[#dcfce7] flex items-center justify-center mb-6">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2.5"
+              stroke="#22c55e"
+              class="size-10"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
+          </div>
+
+          <h1 class="text-2xl font-bold text-gray-800 mb-2">Transfer Initiated!</h1>
+          <p class="text-gray-500 text-sm mb-1">
+            {symbol(@send_currency)}{@amount} {@send_currency} → {symbol(@receive_currency)}{fmt(
+              @recipient_gets
+            )} {@receive_currency}
+          </p>
+          <%= if @recipient_name != "" do %>
+            <p class="text-gray-400 text-sm mb-8">
+              To <span class="font-medium text-gray-600">{@recipient_name}</span>
+              at <span class="font-medium text-gray-600">{@recipient_bank}</span>
+            </p>
+          <% else %>
+            <p class="text-gray-400 text-sm mb-8">Your transfer is being processed.</p>
+          <% end %>
+
+          <.link
+            navigate={~p"/dashboard"}
+            class="flex-1 w-full max-w-xs bg-[#1d6b76] hover:bg-[#165058] text-white font-medium py-3 rounded-xl text-sm transition-colors text-center"
+          >
+            Back to Dashboard
+          </.link>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
